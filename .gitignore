@@ -1,0 +1,25 @@
+.DS_Store
+*.swp
+*.swo
+*.tmp
+
+# Go build artifacts
+/ansible-query
+/ansible-query.sha256
+/coverage.out
+
+# Build and distribution output
+/build/
+*.tar.gz
+*.tar.gz.sha256
+
+# IDE/editor configuration
+/.vscode/
+/.idea/
+
+# Generated test/fuzz cache
+/testdata/
+
+# Local inventory graph dumps
+*.graph
+

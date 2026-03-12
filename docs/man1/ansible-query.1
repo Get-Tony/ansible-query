@@ -1,0 +1,57 @@
+.TH ANSIBLE\-QUERY 1 "March 2025" "ansible-query" "User Commands"
+.SH NAME
+ansible-query \- CLI query engine for ansible-inventory --graph --vars
+.SH SYNOPSIS
+.B ansible-query
+[\fIoptions\fR] \fIcommand\fR [\fIargs\fR]
+.SH DESCRIPTION
+Query your Ansible inventory graph using subcommands with positional arguments. Pipe inventory from ansible-inventory or provide a graph file with \fB--graph-file\fR.
+.SH OPTIONS
+.TP
+\fB--graph-file\fR \fIpath\fR
+Path to inventory graph file (from ansible-inventory --graph --vars).
+.TP
+\fB--json\fR
+Output results in JSON format.
+.TP
+\fB--no-color\fR
+Disable ANSI colors.
+.TP
+\fB-v\fR, \fB--version\fR
+Print version and exit.
+.TP
+\fB-h\fR, \fB--help\fR
+Show help and exit.
+.SH COMMANDS
+.TP
+\fBhosts\fR \fIGROUP\fR [\fB--where\fR \fIvar=value\fR]
+List hosts in a group. Optionally filter by variable value.
+.TP
+\fBgroups\fR \fIHOST\fR
+List groups containing a host.
+.TP
+\fBvars host\fR \fIHOST\fR
+Show variables for a host (with inheritance from groups).
+.TP
+\fBvars group\fR \fIGROUP\fR
+Show variables for a group (with inheritance from parent groups).
+.TP
+\fBcompletion\fR \fIbash|zsh|fish|powershell\fR
+Generate shell completion script.
+.SH EXAMPLES
+.TP
+Pipe inventory
+ansible-inventory -i inventory.yml --graph --vars | ansible-query hosts prod_web
+.TP
+Graph file
+ansible-query --graph-file inventory.graph hosts prod_web
+ansible-query --graph-file inventory.graph groups prod-web-1
+ansible-query --graph-file inventory.graph vars host prod-web-1
+ansible-query --graph-file inventory.graph vars group prod_web
+.TP
+Filter hosts by variable
+ansible-query --graph-file inventory.graph hosts prod_web --where env=production
+.SH EXIT CODES
+0 success, 1 usage/error, 2 data error
+.SH SEE ALSO
+ansible-inventory(1)
